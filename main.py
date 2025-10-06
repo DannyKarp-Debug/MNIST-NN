@@ -5,11 +5,11 @@ import matplotlib.pyplot as plt
 import torchvision.transforms as transforms
 
 net = Net()
-net.load_state_dict(torch.load("MNIST NN/mnist_model.pth"))
+net.load_state_dict(torch.load(r"C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\cum\MNIST-NN\mnist_model.pth"))
 net.eval()
 
 test_dataset = datasets.MNIST(root='./data', train=False, transform=transforms.ToTensor())
-image, label = test_dataset[18]
+image, label = test_dataset[11]
 
 plt.imshow(image.squeeze(), cmap="gray")
 plt.title(f"True Label: {label}")

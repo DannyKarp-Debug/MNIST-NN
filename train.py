@@ -13,12 +13,12 @@ batch_size = 100
 learning_rate = 0.001
 
 
-train_dataset = datasets.MNIST(root = './data',
+train_dataset = datasets.MNIST(root = r'C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\data',
                                train = True,
                                transform = transforms.ToTensor(),
                                download = True)
 
-test_dataset = datasets.MNIST(root = './data',
+test_dataset = datasets.MNIST(root = r'C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\data',
                               train = False,
                               transform = transforms.ToTensor())
 
@@ -47,4 +47,4 @@ for epoch in range(10):
     print(f"Epoch [{epoch+1}/10], Loss: {loss.item():.4f}")
     
 
-torch.save(net.state_dict(), "MNIST NN/mnist_model.pth")
+torch.save(net.state_dict(), r"C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\cum\MNIST-NN\mnist_model.pth")
