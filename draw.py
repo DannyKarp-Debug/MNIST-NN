@@ -3,11 +3,17 @@ from PIL import Image, ImageDraw
 import torch
 from model import Net
 
+
+from pathlib import Path
+PROJECT_DIR = Path(__file__).resolve().parent
+# print(PROJECT_DIR) # = C:\Users\riko6\Desktop\NN course\NN\MNIST-NN
+
+
 device = torch.device("cpu")
 
 # Load model
 model = Net()
-state = torch.load(r"C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\cum\MNIST-NN\mnist_model.pth", 
+state = torch.load(PROJECT_DIR / 'model.pth', 
                    map_location=device, weights_only=False)
 
 if isinstance(state, dict):

@@ -4,11 +4,17 @@ import torchvision.datasets as datasets
 import matplotlib.pyplot as plt
 import torchvision.transforms as transforms
 
+
+from pathlib import Path
+PROJECT_DIR = Path(__file__).resolve().parent
+# print(PROJECT_DIR) # = C:\Users\riko6\Desktop\NN course\NN\MNIST-NN
+
+
 net = Net()
-net.load_state_dict(torch.load(r"C:\Users\DanielKarp\OneDrive - Global-e\Desktop\NN\cum\MNIST-NN\mnist_model.pth"))
+net.load_state_dict(torch.load(PROJECT_DIR / 'model.pth'))
 net.eval()
 
-test_dataset = datasets.MNIST(root='./data', train=False, transform=transforms.ToTensor())
+test_dataset = datasets.MNIST(root=PROJECT_DIR / 'data', train=False, transform=transforms.ToTensor())
 image, label = test_dataset[11]
 
 plt.imshow(image.squeeze(), cmap="gray")
