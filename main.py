@@ -15,7 +15,7 @@ net.load_state_dict(torch.load(PROJECT_DIR / 'model.pth'))
 net.eval()
 
 test_dataset = datasets.MNIST(root=PROJECT_DIR / 'data', train=False, transform=transforms.ToTensor())
-image, label = test_dataset[11]
+image, label = test_dataset[8]
 
 plt.imshow(image.squeeze(), cmap="gray")
 plt.title(f"True Label: {label}")
